@@ -2,7 +2,7 @@ from pyspark.sql.types import *
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-OUT_PATH = "file:///home/MASONSWANSON/data/"
+OUT_PATH = "./data"
 
 schema_akas = StructType([
     StructField("titleId", StringType(), True),
@@ -124,6 +124,9 @@ crew = convert_to_arrays(
 
 episode_file = "hdfs:///user/amit/data/imdb/title.episode.tsv"
 episode = read_imdb_tsv(episode_file, schema_episode)
+
+principals_file = "hdfs:///user/amit/data/imdb/title.principals.tsv"
+principals = read_imdb_tsv(principals_file, schema_principals)
 
 ratings_file = "hdfs:///user/amit/data/imdb/title.ratings.tsv"
 ratings = read_imdb_tsv(ratings_file, schema_ratings)
