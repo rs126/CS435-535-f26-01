@@ -2,6 +2,7 @@ from pyspark.sql.types import *
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
+TSV_PATH = "hdfs///user/amit/data/imdb"
 OUT_PATH = "./data"
 
 schema_akas = StructType([
@@ -99,7 +100,7 @@ def convert_to_arrays(df, columns):
 
     return df
 
-akas_file = "hdfs:///user/amit/data/imdb/title.akas.tsv"
+akas_file = f"{TSV_PATH}/title.akas.tsv"
 akas = read_imdb_tsv(akas_file, schema_akas)
 akas = convert_imdb_boolean(akas, "isOriginalTitle")
 akas = convert_to_arrays(
@@ -107,7 +108,7 @@ akas = convert_to_arrays(
     ["types", "attributes"]
 )
 
-title_basics_file = "hdfs:///user/amit/data/imdb/title.basics.tsv"
+title_basics_file = f"{TSV_PATH}/title.basics.tsv"
 title_basics = read_imdb_tsv(title_basics_file, schema_title_basics)
 title_basics = convert_imdb_boolean(title_basics, "isAdult")
 title_basics = convert_to_arrays(
@@ -115,23 +116,23 @@ title_basics = convert_to_arrays(
     ["genres"]
 )
 
-crew_file = "hdfs:///user/amit/data/imdb/title.crew.tsv"
+crew_file = f"{TSV_PATH}/title.crew.tsv"
 crew = read_imdb_tsv(crew_file, schema_crew)
 crew = convert_to_arrays(
     crew,
     ["directors", "writers"]
 )
 
-episode_file = "hdfs:///user/amit/data/imdb/title.episode.tsv"
+episode_file = f"{TSV_PATH}/title.episode.tsv"
 episode = read_imdb_tsv(episode_file, schema_episode)
 
-principals_file = "hdfs:///user/amit/data/imdb/title.principals.tsv"
+principals_file = f"{TSV_PATH}/title.principals.tsv"
 principals = read_imdb_tsv(principals_file, schema_principals)
 
-ratings_file = "hdfs:///user/amit/data/imdb/title.ratings.tsv"
+ratings_file = f"{TSV_PATH}/title.ratings.tsv"
 ratings = read_imdb_tsv(ratings_file, schema_ratings)
 
-name_basics_file = "hdfs:///user/amit/data/imdb/name.basics.tsv"
+name_basics_file = f"{TSV_PATH}/name.basics.tsv"
 name_basics = read_imdb_tsv(name_basics_file, schema_name_basics)
 name_basics = convert_to_arrays(
     name_basics,
