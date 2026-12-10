@@ -6,6 +6,8 @@ from pyspark.sql.functions import countDistinct
 
 import sys
 
+INPUT_PATH = "./data"
+
 # Fix stdin so it can handle encoding of file
 stdin = open(sys.stdin.fileno(), encoding='iso-8859-1', mode='r')
 
@@ -27,7 +29,7 @@ name.basics
  |-- knownForTitles: array (nullable = true)
  |    |-- element: string (containsNull = true)
 """
-_name_basics = spark.read.parquet("data/name.basics")
+_name_basics = spark.read.parquet(f"{INPUT_PATH}/name.basics")
 
 """
 title.akas
@@ -42,7 +44,7 @@ title.akas
  |    |-- element: string (containsNull = true)
  |-- isOriginalTitle: boolean (nullable = true)
  """
-_title_akas = spark.read.parquet("data/title.akas")
+_title_akas = spark.read.parquet(f"{INPUT_PATH}/title.akas")
 
 """
 title.basics
@@ -57,7 +59,7 @@ title.basics
  |-- genres: array (nullable = true)
  |    |-- element: string (containsNull = true)
  """
-_title_basics = spark.read.parquet("data/title.basics")
+_title_basics = spark.read.parquet(f"{INPUT_PATH}/title.basics")
 
 """
 title.crew
@@ -67,7 +69,7 @@ title.crew
  |-- writers: array (nullable = true)
  |    |-- element: string (containsNull = true)
  """
-_title_crew = spark.read.parquet("data/title.crew")
+_title_crew = spark.read.parquet(f"{INPUT_PATH}/title.crew")
 
 """
 title.episode
@@ -76,7 +78,7 @@ title.episode
  |-- seasonNumber: integer (nullable = true)
  |-- episodeNumber: integer (nullable = true)
 """
-_title_episode = spark.read.parquet("data/title.episode")
+_title_episode = spark.read.parquet(f"{INPUT_PATH}/title.episode")
 
 """
 title.principals
@@ -87,7 +89,7 @@ title.principals
  |-- job: string (nullable = true)
  |-- characters: string (nullable = true)
 """
-_title_principals = spark.read.parquet("data/title.principals")
+_title_principals = spark.read.parquet(f"{INPUT_PATH}/title.principals")
 
 """
 title.ratings
@@ -95,7 +97,7 @@ title.ratings
  |-- averageRating: double (nullable = true)
  |-- numVotes: long (nullable = true)
 """
-_title_ratings = spark.read.parquet("data/title.ratings")
+_title_ratings = spark.read.parquet(f"{INPUT_PATH}/title.ratings")
 
 
 # Helpful cached tables:
