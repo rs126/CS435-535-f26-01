@@ -33,3 +33,7 @@ tt000	1	Bad Show	\N	\N	original	\N	1
 tt000	2	Bad Show	US	\N	imdbDisplay	\N	0
 tt020	1	Good Show	\N	\N	original	\N	1
 tt020	2	Good Show	US	\N	imdbDisplay	\N	0
+tt300	1	Too many directors	\N	\N	original	\N	1
+tt300	2	Fazla yönetmen var	TR	tr	imdbDisplay	\N	0
+tt300	3	Too many directors	UK	\N	imdbDisplay	\N	0
+tt300	4	Gaty köp direktorlar	TM	tk	imdbDisplay	\N	0
