@@ -469,13 +469,6 @@ print("""
 
 VOTE_THRESHOLD = 5000
 
-#Add movie ratings to the num_cast_crew dataframe to get the average rating for each movie.
-rated_movies = num_cast_crew.join(
-    _title_ratings.select("tconst", "averageRating").where(col('numVotes') >= VOTE_THRESHOLD),
-    on="tconst",
-    how="inner"
-)
-
 lowest_rated_per_year = (
     rated_movies
     #ensure nulle ratings are not included.
