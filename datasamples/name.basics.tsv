@@ -2,6 +2,7 @@ nconst	primaryName	birthYear	deathYear	primaryProfession	knownForTitles
 nm001	Hugh Neutron	2001	\N	writer,director	tt000
 nm002	John Gleep	2000	\N	gambler,writer,director	tt020
 nm000	Jacob Lash	1943	1969	wrestler,actor	tt000,tt020
+nm010	Mina Ha	1953	\N	actress	\N
 nm0005109	Mila Kunis	1983	\N	actress,producer,make_up_department	tt0947798,tt1617661,tt4651520,tt0800039
 nm0000638	William Shatner	1931	\N	actor,producer,writer	tt0098382,tt0084726,tt0102975,tt0088170
 nm0943870	Geraint Wyn Davies	1957	\N	actor,director,producer	tt0103417,tt0285492,tt0115690,tt4144932
