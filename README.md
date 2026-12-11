@@ -33,11 +33,299 @@ This will use the directory for parquets specified with "INPUT_PATH", and it wil
 
 ## Optimization 
 
-The first optimization to our project was the use of parquet files. Parquet files are a much more efficient way to store information as they can also be easily compressed. For our project it took a roughly 10 gigabyte directory down to a 2.5 gigabyte directory. Reading parquet files is also much faster, however we converted the dataset into parquet files at the start so we are unable to time the difference. The drawback of parquet files is that it takes time to read the original dataset and save them as parquets, a schema must also be defined as this information is built into the file. This cost only occurs once and gives a great benefit in saving space and time in the future. 
+The first optimization to our project was the use of parquet files. Parquet files are a much more efficient way to store information as they can also be easily compressed. For our project it took a roughly 10 gigabyte directory down to a 2.5 gigabyte directory. Reading parquet files is also much faster, however we converted the dataset into parquet files at the start so we are unable to time the difference in performance. The drawback of parquet files is that it takes time to read the original dataset and save them as parquets, a schema must also be defined as this information is built into the file. This cost only occurs once and gives a great benefit in saving space and time in the future. 
 
+Unoptimized run time:
+```
+real    6m31.649s
+user    0m8.474s
+sys     0m0.742s
+```
+Setting the correct number of partitions is important. The amount should be 3 – 4x the number of cores. Too few partitions and the cores will remain idle, too many partitions and you will have unnecessary memory overhead for minimal performance bonus. In this case there are 16 cores in use by default on the cscluster so between 50 – 60 would be ideal. For this run 60 is used.
 
-## Results 
+Partition optimization run time:
+```
+real    5m52.771s
+user    0m8.645s
+sys     0m0.763s
+```
 
+Because most of the work is distributed across machines the user and sys times are not very useful, however real is a potentially meaningful metric. This is not definitive proof that the optimization had a meaningful impact on runtime, the job completing 30 seconds sooner may be caused by other factors, however the optimization potentially helped.
+
+Caching run here!!!!!!!!!!!!!!!!!!!!!!
+
+## Results
+```
+  +----------------------------------------------------+
+  |1. What were the 3 highest rated movies in Türkiye? |
+  +----------------------------------------------------+
+
++---------+-----------------------------+-----------------------------------+---------+-------------+
+|tconst   |title                        |originalTitle                      |startYear|averageRating|
++---------+-----------------------------+-----------------------------------+---------+-------------+
+|tt0111161|Esaretin Bedeli              |The Shawshank Redemption           |1994     |9.3          |
+|tt0068646|Baba                         |The Godfather                      |1972     |9.2          |
+|tt0259534|Ramayana: Prens Rama Efsanesi|Ramayana: The Legend of Prince Rama|1993     |9.1          |
++---------+-----------------------------+-----------------------------------+---------+-------------+
+```
+
+```
+  +-------------------------------------------------------------------------+
+  |2. Who was/were the writer(s) of the lowest rated episode of the highest |
+  |   rated TV show series?                                                 |
+  +-------------------------------------------------------------------------+
+
+Best show's worst episode:  Breaking Bad Season 4 Episode 3
+Writers:
++--------------+---------+
+|primaryName   |birthYear|
++--------------+---------+
+|Sam Catlin    |1968     |
+|Vince Gilligan|1967     |
++--------------+---------+
+```
+
+```
+  +-----------------------------------------------------------------+
+  |3. Who were the directors for the movie with the most directors? |
+  +-----------------------------------------------------------------+
+
++---------------------+---------+
+|primaryName          |birthYear|
++---------------------+---------+
+|José Pedro Lopes     |1982     |
+|Gavin Rye            |1982     |
+|Gus Krieger          |1984     |
+|J.D. Brown           |NULL     |
+|Ray Sullivan         |1984     |
+|Jeff Chitty          |1976     |
+|Richard S. Sargent   |1983     |
+|Evan Marlowe         |NULL     |
+|Bobby Browne         |NULL     |
+|K. Pervaiz           |NULL     |
+|Brian Lockyer        |NULL     |
+|David M. Dawson      |NULL     |
+|Matthew R. Corbett   |NULL     |
+|Victor Druillet      |NULL     |
+|Jason Wright         |NULL     |
+|Norman Bosse-Platière|NULL     |
+|Gav Chuckie Steel    |NULL     |
+|Peter Murfet         |1980     |
+|Chris Wells          |NULL     |
+|Craig Stewart        |NULL     |
+|Maude Michaud        |1983     |
+|N. Andrew Elliot     |NULL     |
+|Rubel Rafael Ahmed   |NULL     |
+|Matt Stuertz         |NULL     |
+|Oliver Tietgen       |NULL     |
+|Michael Kyne         |NULL     |
+|James Chappell       |NULL     |
+|Patrick Irving       |NULL     |
+|David Bornstein      |NULL     |
+|Steven Hugh Nelson   |NULL     |
+|Josh Cook            |NULL     |
+|Ruben Rodriguez      |NULL     |
+|Graham Hart          |1987     |
+|Corey Norman         |NULL     |
+|Ivan Vanya Gallegos  |NULL     |
+|Satinder Chumber     |NULL     |
+|Brandon Hunt         |NULL     |
+|Trevor Davies        |NULL     |
+|Ferran Brooks        |1973     |
+|R.J. Wilson          |NULL     |
+|Chris Hebert         |1984     |
+|Thom Newell          |NULL     |
+|Mark J. Blackman     |NULL     |
+|Lex Ortega           |1980     |
+|Pedro Santasmarinas  |NULL     |
+|Kate Fagan           |NULL     |
+|L.M. Harter          |NULL     |
+|Matt Groves          |NULL     |
+|Dominic Mendez       |1990     |
+|David Royal          |NULL     |
+|Jordan Wippell       |NULL     |
+|John Stewart         |NULL     |
+|Dan Fisk             |NULL     |
+|William Higo         |NULL     |
+|Patrick Langille     |NULL     |
+|Bo! Campbell         |NULL     |
+|Rob Sales            |NULL     |
+|Toni Tikkanen        |NULL     |
+|Liz Salvato          |NULL     |
+|Ryan Henry Knight    |2000     |
+|Steven Payne         |NULL     |
+|Félix Catala         |NULL     |
+|Timothy Thomas       |NULL     |
+|Curt Dennis          |NULL     |
+|James Farris         |NULL     |
+|Dimitri Castiglioni  |NULL     |
+|M.J. Koleszar        |NULL     |
+|Daniel Tripod        |NULL     |
+|Raul Rosco Guerrero  |NULL     |
+|Frank Appache        |NULL     |
+|Adrian G. de la Peña |NULL     |
+|Melanie Coleman      |NULL     |
+|Mark Scheetz         |NULL     |
+|Zeke Arredondo       |NULL     |
+|Allan Harvey         |NULL     |
+|Patrick Rea          |1980     |
+|Travis Zariwny       |NULL     |
+|Shane Ryan-Reid      |NULL     |
+|Louis Bottino        |NULL     |
+|Nigel Jones          |NULL     |
+|Steven Bray          |NULL     |
+|Doug Turner          |NULL     |
+|James Raynor         |1984     |
+|Craig Ouellette      |NULL     |
+|Paul Campion         |1967     |
+|Jay Wade Edwards     |NULL     |
+|Shane Free           |NULL     |
+|A Normale Jef        |NULL     |
++---------------------+---------+
+```
+
+```
+  +------------------------------------------------------------------------+
+  |4. What is the highest rated movie for each region? Display 10 of them. |
+  +------------------------------------------------------------------------+
+
++------+--------------------------------------+----------+---------+-------------+--------+
+|region|title                                 |tconst    |startYear|averageRating|numVotes|
++------+--------------------------------------+----------+---------+-------------+--------+
+|AD    |La asistenta                          |tt27543632|2025     |6.7          |211914  |
+|AE    |The Shawshank Redemption              |tt0111161 |1994     |9.3          |3261514 |
+|AF    |I Am You                              |tt7011130 |2019     |7.7          |1066    |
+|AG    |Sensatez y sentimiento                |tt13609648|2026     |7.2          |9582    |
+|AL    |Kumbari                               |tt0068646 |1972     |9.2          |2270488 |
+|AM    |Yot'                                  |tt0114369 |1995     |8.6          |2074958 |
+|AN    |Buladó                                |tt12182440|2020     |6.5          |1314    |
+|AO    |Confissões de Um Super-Herói          |tt1016164 |2007     |7.1          |2300    |
+|AR    |Sueño de Libertad                     |tt0111161 |1994     |9.3          |3261514 |
+|AT    |Rascal Does Not Dream of a Dear Friend|tt39927807|2026     |9.5          |1831    |
++------+--------------------------------------+----------+---------+-------------+--------+
+```
+
+```
+  +--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |5. Which directors release the lowest rated titles on average, display the 5 lowest. Each director must have directed at least 5 titles to be included. |
+  +--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++-----------------+------------------+----------+
+|director         |averageRating     |titleCount|
++-----------------+------------------+----------+
+|Mojtaba Asadipour|1.0999999999999999|6         |
+|Sammie Lei       |1.125             |8         |
+|Andrey Gromov    |1.1453488372093026|86        |
+|Maxim Gromov     |1.1666666666666667|6         |
+|Aleksandr G.     |1.17              |10        |
++-----------------+------------------+----------+
+```
+
+```
+  +------------------------------------------------------------------------------------------------------------+
+  |6. Starting from the year 2000, what is the most popular title for each year and what is its name and type. |
+  +------------------------------------------------------------------------------------------------------------+
+
++----+-------------------------------------------------+--------+--------+-------------+
+|year|title                                            |type    |numVotes|averageRating|
++----+-------------------------------------------------+--------+--------+-------------+
+|2000|Gladiator                                        |movie   |1893218 |8.5          |
+|2001|The Lord of the Rings: The Fellowship of the Ring|movie   |2250168 |8.9          |
+|2002|The Lord of the Rings: The Two Towers            |movie   |1995232 |8.8          |
+|2003|The Lord of the Rings: The Return of the King    |movie   |2205977 |9.0          |
+|2004|Eternal Sunshine of the Spotless Mind            |movie   |1201768 |8.3          |
+|2005|Batman Begins                                    |movie   |1752900 |8.2          |
+|2006|The Prestige                                     |movie   |1639247 |8.5          |
+|2007|No Country for Old Men                           |movie   |1221313 |8.2          |
+|2008|The Dark Knight                                  |movie   |3247303 |9.1          |
+|2009|Inglourious Basterds                             |movie   |1828434 |8.4          |
+|2010|Inception                                        |movie   |2886544 |8.8          |
+|2011|Game of Thrones                                  |tvSeries|2681502 |9.2          |
+|2012|The Dark Knight Rises                            |movie   |2036903 |8.4          |
+|2013|The Wolf of Wall Street                          |movie   |1836851 |8.2          |
+|2014|Interstellar                                     |movie   |2630131 |8.7          |
+|2015|Mad Max: Fury Road                               |movie   |1226535 |8.1          |
+|2016|Stranger Things                                  |tvSeries|1752621 |8.6          |
+|2017|Logan                                            |movie   |946186  |8.1          |
+|2018|Avengers: Infinity War                           |movie   |1422239 |8.4          |
+|2019|Joker                                            |movie   |1735376 |8.3          |
+|2020|Tenet                                            |movie   |715552  |7.3          |
+|2021|Dune                                             |movie   |1100251 |8.0          |
+|2022|The Batman                                       |movie   |956621  |7.8          |
+|2023|Oppenheimer                                      |movie   |1110362 |8.2          |
+|2024|Dune: Part Two                                   |movie   |804068  |8.4          |
+|2025|Sinners                                          |movie   |539478  |7.5          |
+|2026|Project Hail Mary                                |movie   |594565  |8.2          |
++----+-------------------------------------------------+--------+--------+-------------+
+```
+
+```
+  +-----------------------------------------------------------------------------------------+
+  |7. Since 1990 what were the longest movies of each year and what are their IMDB ratings? |
+  +-----------------------------------------------------------------------------------------+
+
++---------+-----------------------------------------+----------+-------------+
+|startYear|originalTitle                            |MaxRuntime|averageRating|
++---------+-----------------------------------------+----------+-------------+
+|2021     |Tokyo 2020: XVI Summer Paralympic Games  |17280     |7.8          |
+|2020     |Ambiancé                                 |43200     |2.9          |
+|2019     |100                                      |59460     |7.7          |
+|2016     |IT: A Novel                              |2695      |9.3          |
+|2013     |Fellatio Japan                           |6834      |8.8          |
+|2012     |Logistics                                |51420     |6.2          |
+|2011     |The Longest Video on YouTube: 596.5 Hours|35791     |8.3          |
+|2007     |The Angry Grandpa Show                   |3692080   |8.1          |
+|2006     |Matrjoschka                              |5700      |5.4          |
+|2004     |Beijing 2003                             |9000      |7.4          |
+|2003     |A Clash of Kings                         |2232      |9.6          |
+|1996     |Kamber Aga                               |1500      |5.7          |
+|1994     |Woodstock '94                            |2580      |9.4          |
+|1993     |24 Hour Psycho                           |1440      |5.5          |
+|1991     |The Sharing Circle                       |8400      |6.8          |
++---------+-----------------------------------------+----------+-------------+
+```
+
+```
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+  |8. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the highest IMDB rating? |
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+
++---------+---------+-----------------------------------------------------------+-------------+
+|startYear|tconst   |originalTitle                                              |averageRating|
++---------+---------+-----------------------------------------------------------+-------------+
+|2000     |tt0705249|Funhouse                                                   |9.5          |
+|2000     |tt0965142|Luffy Tatsu! Uragirareta Yakusoku no Ketsumatsu!           |9.4          |
+|2000     |tt0705279|The Knight in White Satin Armor                            |9.3          |
+|2001     |tt0707287|The Secret Box/Band Geeks                                  |9.8          |
+|2001     |tt0533496|The Body                                                   |9.7          |
+|2001     |tt0533466|Once More, with Feeling                                    |9.7          |
+|2002     |tt0992430|Koeteiku! Arabasta ni Ame ga Furu!                         |9.5          |
+|2002     |tt0584444|Jurassic Bark                                              |9.5          |
+|2002     |tt0705294|Whitecaps                                                  |9.4          |
+|2003     |tt0998828|Ichioku no Otoko! Sekai Saikou Kenryoku to Kaizoku Kurohige|9.4          |
++---------+---------+-----------------------------------------------------------+-------------+
+```
+
+```
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+  |9. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the lowest IMDB rating? |
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+
++---------+---------+-----------------------------------+-------------+
+|startYear|tconst   |originalTitle                      |averageRating|
++---------+---------+-----------------------------------+-------------+
+|2000     |tt0330994|Titanic - La leggenda continua     |1.5          |
+|2000     |tt0185183|Battlefield Earth                  |2.5          |
+|2000     |tt0157262|2001: A Space Travesty             |3.5          |
+|2001     |tt0118589|Glitter                            |2.5          |
+|2001     |tt0199481|Vercingétorix                      |2.8          |
+|2001     |tt0196158|Ticker                             |3.5          |
+|2002     |tt0364986|Ben & Arthur                       |1.9          |
+|2002     |tt0329200|Home Alone 4: Taking Back the House|2.6          |
+|2002     |tt0313597|Shark Attack 3: Megalodon          |2.9          |
+|2003     |tt0270846|Superbabies: Baby Geniuses 2       |1.5          |
++---------+---------+-----------------------------------+-------------+
+```
 
 
 ## Sources used
