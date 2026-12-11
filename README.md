@@ -54,6 +54,12 @@ Because most of the work is distributed across machines the user and sys times a
 
 Caching run here!!!!!!!!!!!!!!!!!!!!!!
 
+``` 
+real    5m31.402s
+user    0m8.896s
+sys     0m0.871s
+```
+
 ## Results
 ```
   +----------------------------------------------------+
