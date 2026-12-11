@@ -20,6 +20,9 @@ spark = (SparkSession
          .getOrCreate()
         )
 
+# changes the default number of shuffle partitions
+spark.conf.set("spark.sql.shuffle.partitions", 60)
+
 """
 name.basics
  |-- nconst: string (nullable = true)
