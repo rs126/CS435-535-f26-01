@@ -290,20 +290,30 @@ Writers:
   |8. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the highest IMDB rating? |
   +---------------------------------------------------------------------------------------------------------------------------------------+
 
-+---------+---------+-----------------------------------------------------------+-------------+
-|startYear|tconst   |originalTitle                                              |averageRating|
-+---------+---------+-----------------------------------------------------------+-------------+
-|2000     |tt0705249|Funhouse                                                   |9.5          |
-|2000     |tt0965142|Luffy Tatsu! Uragirareta Yakusoku no Ketsumatsu!           |9.4          |
-|2000     |tt0705279|The Knight in White Satin Armor                            |9.3          |
-|2001     |tt0707287|The Secret Box/Band Geeks                                  |9.8          |
-|2001     |tt0533496|The Body                                                   |9.7          |
-|2001     |tt0533466|Once More, with Feeling                                    |9.7          |
-|2002     |tt0992430|Koeteiku! Arabasta ni Ame ga Furu!                         |9.5          |
-|2002     |tt0584444|Jurassic Bark                                              |9.5          |
-|2002     |tt0705294|Whitecaps                                                  |9.4          |
-|2003     |tt0998828|Ichioku no Otoko! Sekai Saikou Kenryoku to Kaizoku Kurohige|9.4          |
-+---------+---------+-----------------------------------------------------------+-------------+
++---------+-----------------------------------------------------------+--------------+------+
+|startYear|originalTitle                                              |numCastandCrew|Rating|
++---------+-----------------------------------------------------------+--------------+------+
+|2000     |Funhouse                                                   |21            |9.5   |
+|2000     |Luffy Tatsu! Uragirareta Yakusoku no Ketsumatsu!           |17            |9.4   |
+|2000     |The Knight in White Satin Armor                            |22            |9.3   |
+|2001     |The Secret Box/Band Geeks                                  |22            |9.8   |
+|2001     |Once More, with Feeling                                    |24            |9.7   |
+|2001     |The Body                                                   |23            |9.7   |
+|2002     |Jurassic Bark                                              |25            |9.5   |
+|2002     |Koeteiku! Arabasta ni Ame ga Furu!                         |18            |9.5   |
+|2002     |Whitecaps                                                  |21            |9.4   |
+|2003     |Ichioku no Otoko! Sekai Saikou Kenryoku to Kaizoku Kurohige|17            |9.4   |
+|2003     |Chosen                                                     |24            |9.3   |
+|2003     |Bad Dreams                                                 |19            |9.2   |
+|2004     |My Screwup                                                 |22            |9.7   |
+|2004     |Long Term Parking                                          |19            |9.7   |
+|2004     |The Last One                                               |18            |9.6   |
+|2005     |Everyone's Waiting                                         |20            |9.9   |
+|2005     |Choujin Shutainâ no ikari                                  |24            |9.8   |
+|2005     |All Alone                                                  |20            |9.7   |
+|2006     |Dora's World Adventure!                                    |26            |9.8   |
+|2006     |Ikitai to Ie! Oretachi wa Nakama da!!                      |18            |9.7   |
++---------+-----------------------------------------------------------+--------------+------+
 ```
 
 ```
@@ -311,20 +321,30 @@ Writers:
   |9. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the lowest IMDB rating? |
   +--------------------------------------------------------------------------------------------------------------------------------------+
 
-+---------+---------+-----------------------------------+-------------+
-|startYear|tconst   |originalTitle                      |averageRating|
-+---------+---------+-----------------------------------+-------------+
-|2000     |tt0330994|Titanic - La leggenda continua     |1.5          |
-|2000     |tt0185183|Battlefield Earth                  |2.5          |
-|2000     |tt0157262|2001: A Space Travesty             |3.5          |
-|2001     |tt0118589|Glitter                            |2.5          |
-|2001     |tt0199481|Vercingétorix                      |2.8          |
-|2001     |tt0196158|Ticker                             |3.5          |
-|2002     |tt0364986|Ben & Arthur                       |1.9          |
-|2002     |tt0329200|Home Alone 4: Taking Back the House|2.6          |
-|2002     |tt0313597|Shark Attack 3: Megalodon          |2.9          |
-|2003     |tt0270846|Superbabies: Baby Geniuses 2       |1.5          |
-+---------+---------+-----------------------------------+-------------+
++---------+-----------------------------------+--------------+------+
+|startYear|originalTitle                      |NumCastandCrew|Rating|
++---------+-----------------------------------+--------------+------+
+|2000     |Titanic - La leggenda continua     |16            |1.5   |
+|2000     |Battlefield Earth                  |21            |2.5   |
+|2000     |2001: A Space Travesty             |18            |3.5   |
+|2001     |Glitter                            |19            |2.5   |
+|2001     |Vercingétorix                      |19            |2.8   |
+|2001     |Ticker                             |23            |3.5   |
+|2002     |Ben & Arthur                       |13            |1.9   |
+|2002     |Home Alone 4: Taking Back the House|21            |2.6   |
+|2002     |Shark Attack 3: Megalodon          |21            |2.9   |
+|2003     |Superbabies: Baby Geniuses 2       |19            |1.5   |
+|2003     |From Justin to Kelly               |20            |1.9   |
+|2003     |House of the Dead                  |21            |2.2   |
+|2004     |Daniel der Zauberer                |13            |1.2   |
+|2004     |Zombie Nation                      |16            |1.5   |
+|2004     |The Hillz                          |16            |2.0   |
+|2005     |Son of the Mask                    |21            |2.3   |
+|2005     |Alone in the Dark                  |20            |2.4   |
+|2005     |Death Tunnel                       |15            |2.6   |
+|2006     |Dünyayi Kurtaran Adam'in Oglu      |19            |1.6   |
+|2006     |Keloglan Karaprens'e Karsi         |17            |1.6   |
++---------+-----------------------------------+--------------+------+
 ```
 
 
