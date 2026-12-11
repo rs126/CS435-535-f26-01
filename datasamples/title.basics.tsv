@@ -7,3 +7,8 @@ tt020	tvSeries	Good Show	Good Show	0	2014	2016	20	Comedy
 tt021	tvEpisode	Good Show Bad Episode	Good Show Bad Episode	0	2015	\N	21	Comedy
 tt022	tvEpisode	Good Show Good Episode	Good Show Good Episode	0	2016	\N	19	Comedy
 tt300	movie	Too many directors	Too many directors	0	2011	\N	15	Horror
+tt400	movie	Lash Movie	Lash Movie	0	2022	\N	500	Documentary
+tt401	movie	Lash Movie 2	Lash Movie 2	0	2022	\N	10000	Documentary
+tt402	movie	The Lash made another one	The Lash made another one	0	2022	\N	20000	Documentary
+tt403	movie	Please come back I'm sorry	Please come back I'm sorry	0	2023	\N	73	Documentary
+tt404	movie	I didn't learn my lesson	I didn't learn my lesson	0	2023	\N	1000000	Documentary
