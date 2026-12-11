@@ -62,6 +62,7 @@ title.basics
  |    |-- element: string (containsNull = true)
  """
 _title_basics = spark.read.parquet(f"{INPUT_PATH}/title.basics")
+_title_basics.cache()
 
 """
 title.crew
@@ -100,6 +101,7 @@ title.ratings
  |-- numVotes: long (nullable = true)
 """
 _title_ratings = spark.read.parquet(f"{INPUT_PATH}/title.ratings")
+_title_ratings.cache()
 
 
 # Helpful cached tables:
@@ -163,6 +165,9 @@ best_shows_worst_ep = (
   .sort(col('averageRating'))
   .first()
 )
+
+best_shows_worst_ep.cache()
+
 print("Best show's worst episode: ", best_show.primaryTitle, "Season", best_shows_worst_ep.seasonNumber, "Episode", best_shows_worst_ep.episodeNumber)
 
 # show the writers
