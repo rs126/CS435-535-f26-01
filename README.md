@@ -52,13 +52,13 @@ sys     0m0.763s
 
 Because most of the work is distributed across machines the user and sys times are not very useful, however real is a potentially meaningful metric. This is not definitive proof that the optimization had a meaningful impact on runtime, the job completing 30 seconds sooner may be caused by other factors, however the optimization potentially helped.
 
-Caching run here!!!!!!!!!!!!!!!!!!!!!!
 
 ``` 
 real    5m31.402s
 user    0m8.896s
 sys     0m0.871s
 ```
+In this situation its also difficult to tell if the optimization from caching was meaningful. The time difference from partitioning was only about 20 seconds which is significant enough to be noticed but impossible to tell exactly why given the fact we are running in the distributed system that is the CS Cluster. In this situation its also possible that we ran it at a time where not as many students or faculty were using it, so other system resources on the cluster were free to run our program. However, in real life you may never know when an optimization may be helpful so if things like caching are considered a best practice, its likely that it should be included anyways, given the proper system resources are available. 
 
 ## Results
 ```
