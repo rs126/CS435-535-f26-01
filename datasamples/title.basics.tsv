@@ -1,2 +1,8 @@
 tconst	titleType	primaryTitle	originalTitle	isAdult	startYear	endYear	runtimeMinutes	genres
-tt0283877	video	American Psycho II: All American Girl	American Psycho II: All American Girl	0	2002	\N	88	Horror,Thriller
+tt0283877	movie	American Psycho II: All American Girl	American Psycho II: All American Girl	0	2002	\N	88	Horror,Thriller
+tt000	tvSeries	Bad Show	Bad Show	0	2016	2018	20	Comedy
+tt001	tvEpisode	Bad Show Bad Episode	Bad Show Bad Episode	0	2016	\N	21	Comedy
+tt002	tvEpisode	Bad Show Good Episode	Bad Show Good Episode	0	2017	\N	19	Comedy
+tt020	tvSeries	Good Show	Good Show	0	2014	2016	20	Comedy
+tt021	tvEpisode	Good Show Bad Episode	Good Show Bad Episode	0	2015	\N	21	Comedy
+tt022	tvEpisode	Good Show Good Episode	Good Show Good Episode	0	2016	\N	19	Comedy

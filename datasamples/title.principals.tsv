@@ -19,4 +19,20 @@ tt0283877	17	nm0002557	cinematographer	director of photography	\N
 tt0283877	18	nm0002828	editor	\N	\N
 tt0283877	19	nm0117956	casting_director	\N	\N
 tt0283877	20	nm0490154	production_designer	\N	\N
-
+tt000	1	nm001	writer	\N	\N
+tt000	2	nm001	director	\N	\N
+tt001	1	nm000	actor	\N	["John Doe"]
+tt001	2	nm001	writer	\N	\N
+tt001	3	nm001	director	\N	\N
+tt002	1	nm000	actor	\N	["Evil John Doe"]
+tt002	2	nm001	writer	\N	\N
+tt002	3	nm001	director	\N	\N
+tt020	1	nm002	writer	\N	\N
+tt020	2	nm002	director	\N	\N
+tt021	1	nm000	actor	\N	["Doe John"]
+tt021	2	nm002	writer	\N	\N
+tt021	3	nm001	writer	\N	\N
+tt021	4	nm002	director	\N	\N
+tt022	1	nm000	actor	\N	["Doe John"]
+tt022	2	nm002	writer	\N	\N
+tt022	3	nm002	director	\N	\N
