@@ -445,7 +445,8 @@ highest_rated_per_year = (
                         (-col("averageRating")).alias("_sort"),
                         col("tconst"),
                         col("originalTitle"),
-                        col("averageRating")
+                        col("averageRating"),
+                        col("NumCastandCrew"),
                     )
                 )
             ),
@@ -457,9 +458,8 @@ highest_rated_per_year = (
 )
 
 #AI helped me to figure out how to properly select the columns and order the dataframe by year and average rating in descending order.
-highest_rated_per_year = highest_rated_per_year.select("startYear", col("movie.tconst").alias("tconst"), col("movie.originalTitle").alias("originalTitle"), col("movie.averageRating").alias("averageRating")).orderBy("startYear", col("averageRating").desc())
-
-highest_rated_per_year.show(10, truncate=False)
+highest_rated_per_year = highest_rated_per_year.select("startYear", col("movie.originalTitle").alias("originalTitle"), col("movie.numCastandCrew").alias("numCastandCrew"), col("movie.averageRating").alias("Rating")).orderBy("startYear", col("Rating").desc())
+highest_rated_per_year.show(truncate=False)
 
 print("""
   +--------------------------------------------------------------------------------------------------------------------------------------+
@@ -494,7 +494,8 @@ lowest_rated_per_year = (
                         (col("averageRating")).alias("_sort"),
                         col("tconst"),
                         col("originalTitle"),
-                        col("averageRating")
+                        col("averageRating"),
+                        col("NumCastandCrew"),
                     )
                 )
             ),
@@ -505,11 +506,9 @@ lowest_rated_per_year = (
 
 )
 
-lowest_rated_per_year = lowest_rated_per_year.select("startYear", col("movie.tconst").alias("tconst"), col("movie.originalTitle").alias("originalTitle"), col("movie.averageRating").alias("averageRating")).orderBy("startYear", col("averageRating").desc())
+lowest_rated_per_year = lowest_rated_per_year.select("startYear", col("movie.originalTitle").alias("originalTitle"), col("movie.NumCastandCrew").alias("NumCastandCrew"), col("movie.averageRating").alias("Rating")).orderBy("startYear", col("Rating").asc())
 
-lowest = lowest_rated_per_year.orderBy("startYear", col("averageRating").asc())
-
-lowest.show(10, truncate=False)
-
+#Show final result of loest rated films with the largest cast and crew
+lowest_rated_per_year.show(truncate=False)
 
 spark.stop()
