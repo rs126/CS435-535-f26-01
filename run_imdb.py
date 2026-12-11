@@ -15,6 +15,8 @@ stdin = open(sys.stdin.fileno(), encoding='iso-8859-1', mode='r')
 spark = (SparkSession
          .builder
          .appName("IMDB Analysis")
+         .config("spark.executor.memory", "8g")
+         .config("spark.driver.memory", "8g")
          .getOrCreate()
         )
 
@@ -352,5 +354,162 @@ most_popular = (
 )
 
 most_popular.show(30, truncate=False)
+
+print("""
+  +-----------------------------------------------------------------------------------------+
+  |7. Since 1990 what were the longest movies of each year and what are their IMDB ratings? |
+  +-----------------------------------------------------------------------------------------+
+""")
+
+#Retrieve all movies since 1990 from database and only show 20 entries from the dataframe.
+titles_since_90s = _title_basics.select(col("tconst"), col("originalTitle"), col("startYear"), col("runtimeMinutes").alias("MaxRuntime")).where(col("startYear") >= 1990).where(col("startYear") <= 2026)
+
+#removeNULLs
+titles_since_90s = titles_since_90s.where(col("runtimeMinutes").isNotNull())
+
+max_runtime_per_year = titles_since_90s.groupBy(col("startYear")).agg(max("MaxRuntime").alias("MaxRuntime")).sort(col("startYear").desc())
+
+#Find the maximum runtime per year with the associated movie names
+#AI assisted me with figuring out to to properly join the dataframes on MaxRuntime
+max_runtime_title = (
+    titles_since_90s.alias("t")
+    .join(
+        max_runtime_per_year.alias("m"),
+        (col("t.startYear") == col("m.startYear")) &
+        (col("t.MaxRuntime") == col("m.MaxRuntime")),
+        "inner"
+    )
+    .select("tconst", "t.startYear", "t.originalTitle", "t.MaxRuntime").sort(col("t.startYear").desc())
+)
+
+#Find the rating for the movies of each year with the longest runtime
+max_runtime_rating = (
+    max_runtime_title.alias("t")
+    .join(
+        _title_ratings.alias("tr"),
+        (col("t.tconst") == col("tr.tconst")),
+        "inner"
+    )
+    .select("t.startYear", "t.originalTitle", "t.MaxRuntime", "tr.averageRating").sort(col("t.startYear").desc())
+)
+
+#display the dataframe with the maximum runtime and the associated movie names and ratings for each year since 1990.
+max_runtime_rating.show(37, truncate=False)
+
+print("""
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+  |8. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the highest IMDB rating? |
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+""")
+
+years = titles_since_90s.select("startYear", "originalTitle", "tconst").where((col("startYear") >= 2000) & (col("startYear")<= 2026)).distinct().orderBy(col("startYear").desc())
+
+#Join to find the crew members for each movie in the years dataframe
+movie_year_crew = (
+    years.alias("t")
+    .join(
+        _title_principals.alias("np"),
+        (col("t.tconst") == col("np.tconst")),
+        "inner"
+    )
+    .select("t.tconst", "originalTitle","np.nconst", "t.startYear").sort(col("t.startYear").desc())
+)
+
+#Count the cast and crew for each movie in each year .
+num_cast_crew = movie_year_crew.groupBy("tconst", "originalTitle", "startYear").agg(countDistinct("nconst").alias("NumCastandCrew")).sort(col("NumCastandCrew").desc())
+
+#Used AI to help me find out how to extract the top three movies with the most cast and crew for each year. 
+VOTE_THRESHOLD = 5000
+
+#Add movie ratings to the num_cast_crew dataframe to get the average rating for each movie.
+rated_movies = num_cast_crew.join(
+    _title_ratings.select("tconst", "averageRating").where(col('numVotes') >= VOTE_THRESHOLD),
+    on="tconst",
+    how="inner"
+)
+
+highest_rated_per_year = (
+    rated_movies
+    #ensure nulle ratings are not included.
+    .where(col("averageRating").isNotNull())
+    .groupBy("startYear")
+    .agg(
+        #remove top 3
+        slice(
+            #Sort by average rating in descending order and collect the top 3 movies for each year.
+            sort_array(
+                #Collect the average rating, tconst, originalTitle, and averageRating for each movie in a struct.
+                collect_list(
+                    #keeps three rows per year together.
+                    struct(
+                        (-col("averageRating")).alias("_sort"),
+                        col("tconst"),
+                        col("originalTitle"),
+                        col("averageRating")
+                    )
+                )
+            ),
+            1, 3
+        ).alias("top_movie")
+    )
+    .select("startYear", explode("top_movie").alias("movie"))
+
+)
+
+#AI helped me to figure out how to properly select the columns and order the dataframe by year and average rating in descending order.
+highest_rated_per_year = highest_rated_per_year.select("startYear", col("movie.tconst").alias("tconst"), col("movie.originalTitle").alias("originalTitle"), col("movie.averageRating").alias("averageRating")).orderBy("startYear", col("averageRating").desc())
+
+highest_rated_per_year.show(10, truncate=False)
+
+print("""
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+  |9. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the lowest IMDB rating? |
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+""")
+
+VOTE_THRESHOLD = 5000
+
+#Add movie ratings to the num_cast_crew dataframe to get the average rating for each movie.
+rated_movies = num_cast_crew.join(
+    _title_ratings.select("tconst", "averageRating").where(col('numVotes') >= VOTE_THRESHOLD),
+    on="tconst",
+    how="inner"
+)
+
+lowest_rated_per_year = (
+    rated_movies
+    #ensure nulle ratings are not included.
+    .where(col("averageRating").isNotNull())
+    .groupBy("startYear")
+    .agg(
+        #remove top 3
+        slice(
+            #Sort by average rating in descending order and collect the top 3 movies for each year.
+            sort_array(
+                #Collect the average rating, tconst, originalTitle, and averageRating for each movie in a struct.
+                collect_list(
+                    #keeps three rows per year together.
+                    struct(
+                        #Lowest only requires removal of the "-" sign
+                        (col("averageRating")).alias("_sort"),
+                        col("tconst"),
+                        col("originalTitle"),
+                        col("averageRating")
+                    )
+                )
+            ),
+            1, 3
+        ).alias("top_movie")
+    )
+    .select("startYear", explode("top_movie").alias("movie"))
+
+)
+
+lowest_rated_per_year = lowest_rated_per_year.select("startYear", col("movie.tconst").alias("tconst"), col("movie.originalTitle").alias("originalTitle"), col("movie.averageRating").alias("averageRating")).orderBy("startYear", col("averageRating").desc())
+
+lowest = lowest_rated_per_year.orderBy("startYear", col("averageRating").asc())
+
+lowest.show(10, truncate=False)
+
 
 spark.stop()
