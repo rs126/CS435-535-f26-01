@@ -501,7 +501,7 @@ lowest_rated_per_year = (
 
 lowest_rated_per_year = lowest_rated_per_year.select("startYear", col("movie.originalTitle").alias("originalTitle"), col("movie.NumCastandCrew").alias("NumCastandCrew"), col("movie.averageRating").alias("Rating")).orderBy("startYear", col("Rating").asc())
 
-#Show final result of loest rated films with the largest cast and crew
+#Show final result of lowest rated films with the largest cast and crew
 lowest_rated_per_year.show(truncate=False)
 
 spark.stop()
