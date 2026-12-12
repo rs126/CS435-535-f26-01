@@ -458,7 +458,7 @@ highest_rated_per_year = (
 
 #AI helped me to figure out how to properly select the columns and order the dataframe by year and average rating in descending order.
 highest_rated_per_year = highest_rated_per_year.select("startYear", col("movie.originalTitle").alias("originalTitle"), col("movie.numCastandCrew").alias("numCastandCrew"), col("movie.averageRating").alias("Rating")).orderBy("startYear", col("Rating").desc())
-highest_rated_per_year.show(truncate=False)
+highest_rated_per_year.show(82, truncate=False)
 
 print("""
   +--------------------------------------------------------------------------------------------------------------------------------------+
@@ -501,6 +501,6 @@ lowest_rated_per_year = (
 lowest_rated_per_year = lowest_rated_per_year.select("startYear", col("movie.originalTitle").alias("originalTitle"), col("movie.NumCastandCrew").alias("NumCastandCrew"), col("movie.averageRating").alias("Rating")).orderBy("startYear", col("Rating").asc())
 
 #Show final result of lowest rated films with the largest cast and crew
-lowest_rated_per_year.show(truncate=False)
+lowest_rated_per_year.show(82, truncate=False)
 
 spark.stop()

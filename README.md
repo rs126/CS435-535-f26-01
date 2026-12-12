@@ -296,30 +296,91 @@ Writers:
   |8. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the highest IMDB rating? |
   +---------------------------------------------------------------------------------------------------------------------------------------+
 
-+---------+-----------------------------------------------------------+--------------+------+
-|startYear|originalTitle                                              |numCastandCrew|Rating|
-+---------+-----------------------------------------------------------+--------------+------+
-|2000     |Funhouse                                                   |21            |9.5   |
-|2000     |Luffy Tatsu! Uragirareta Yakusoku no Ketsumatsu!           |17            |9.4   |
-|2000     |The Knight in White Satin Armor                            |22            |9.3   |
-|2001     |The Secret Box/Band Geeks                                  |22            |9.8   |
-|2001     |Once More, with Feeling                                    |24            |9.7   |
-|2001     |The Body                                                   |23            |9.7   |
-|2002     |Jurassic Bark                                              |25            |9.5   |
-|2002     |Koeteiku! Arabasta ni Ame ga Furu!                         |18            |9.5   |
-|2002     |Whitecaps                                                  |21            |9.4   |
-|2003     |Ichioku no Otoko! Sekai Saikou Kenryoku to Kaizoku Kurohige|17            |9.4   |
-|2003     |Chosen                                                     |24            |9.3   |
-|2003     |Bad Dreams                                                 |19            |9.2   |
-|2004     |My Screwup                                                 |22            |9.7   |
-|2004     |Long Term Parking                                          |19            |9.7   |
-|2004     |The Last One                                               |18            |9.6   |
-|2005     |Everyone's Waiting                                         |20            |9.9   |
-|2005     |Choujin Shutainâ no ikari                                  |24            |9.8   |
-|2005     |All Alone                                                  |20            |9.7   |
-|2006     |Dora's World Adventure!                                    |26            |9.8   |
-|2006     |Ikitai to Ie! Oretachi wa Nakama da!!                      |18            |9.7   |
-+---------+-----------------------------------------------------------+--------------+------+
++---------+------------------------------------------------------------------------------------------------+--------------+------+
+|startYear|originalTitle                                                                                   |numCastandCrew|Rating|
++---------+------------------------------------------------------------------------------------------------+--------------+------+
+|2000     |Funhouse                                                                                        |21            |9.5   |
+|2000     |Luffy Tatsu! Uragirareta Yakusoku no Ketsumatsu!                                                |17            |9.4   |
+|2000     |The Knight in White Satin Armor                                                                 |22            |9.3   |
+|2001     |The Secret Box/Band Geeks                                                                       |22            |9.8   |
+|2001     |Once More, with Feeling                                                                         |24            |9.7   |
+|2001     |The Body                                                                                        |23            |9.7   |
+|2002     |Jurassic Bark                                                                                   |25            |9.5   |
+|2002     |Koeteiku! Arabasta ni Ame ga Furu!                                                              |18            |9.5   |
+|2002     |Whitecaps                                                                                       |21            |9.4   |
+|2003     |Ichioku no Otoko! Sekai Saikou Kenryoku to Kaizoku Kurohige                                     |17            |9.4   |
+|2003     |Chosen                                                                                          |24            |9.3   |
+|2003     |Bad Dreams                                                                                      |19            |9.2   |
+|2004     |My Screwup                                                                                      |22            |9.7   |
+|2004     |Long Term Parking                                                                               |19            |9.7   |
+|2004     |The Last One                                                                                    |18            |9.6   |
+|2005     |Everyone's Waiting                                                                              |20            |9.9   |
+|2005     |Choujin Shutainâ no ikari                                                                       |24            |9.8   |
+|2005     |All Alone                                                                                       |20            |9.7   |
+|2006     |Dora's World Adventure!                                                                         |26            |9.8   |
+|2006     |Ikitai to Ie! Oretachi wa Nakama da!!                                                           |18            |9.7   |
+|2006     |Zuko Alone                                                                                      |18            |9.6   |
+|2007     |Blink                                                                                           |18            |9.8   |
+|2007     |The Blue Comet                                                                                  |20            |9.7   |
+|2007     |Kobushi ni Kometa Omoi! Luffy Konshin no Gatling                                                |17            |9.7   |
+|2008     |Sozin's Comet, Part 4: Avatar Aang                                                              |21            |9.9   |
+|2008     |Re;                                                                                             |16            |9.9   |
+|2008     |Sozin's Comet, Part 3: Into the Inferno                                                         |21            |9.8   |
+|2009     |Daichi no hate                                                                                  |21            |9.8   |
+|2009     |The Getaway                                                                                     |22            |9.8   |
+|2009     |Kiesareta Nakama-tachi: Mugiwara Ichimi Saigo no Hi                                             |16            |9.8   |
+|2010     |Modern Warfare                                                                                  |21            |9.8   |
+|2010     |NS                                                                                              |21            |9.7   |
+|2010     |Full Measure                                                                                    |22            |9.7   |
+|2011     |Face Off                                                                                        |20            |9.8   |
+|2011     |Kejime wo Tsukeru: Shirohige VS Kurohige Kaizoku-dan                                            |13            |9.8   |
+|2011     |Goodbye, Michael, Part 1                                                                        |20            |9.8   |
+|2012     |Blackwater                                                                                      |23            |9.7   |
+|2012     |Arigatô                                                                                         |20            |9.7   |
+|2012     |Yondaime no shitô!!                                                                             |20            |9.7   |
+|2013     |The Rains of Castamere                                                                          |24            |9.9   |
+|2013     |Felina                                                                                          |21            |9.8   |
+|2013     |Finale                                                                                          |21            |9.8   |
+|2014     |Zero × and × Rose                                                                               |13            |9.9   |
+|2014     |Anger × and × Light                                                                             |15            |9.9   |
+|2014     |This Person × and × This Moment                                                                 |15            |9.9   |
+|2015     |Charlie Work                                                                                    |16            |9.8   |
+|2015     |Hardhome                                                                                        |26            |9.8   |
+|2015     |If-Then-Else                                                                                    |25            |9.8   |
+|2016     |Weirdmageddon 4: Somewhere in the Woods                                                         |10            |9.9   |
+|2016     |Battle of the Bastards                                                                          |23            |9.9   |
+|2016     |The Winds of Winter                                                                             |24            |9.9   |
+|2017     |A Regular Epic Final Battle                                                                     |19            |9.9   |
+|2017     |The Ricklantis Mixup                                                                            |19            |9.8   |
+|2017     |Time's Arrow                                                                                    |20            |9.8   |
+|2018     |Super Bowl Sunday                                                                               |25            |9.8   |
+|2018     |Loved Ones Will Always Watch Over You                                                           |22            |9.8   |
+|2018     |Come Along With Me                                                                              |20            |9.8   |
+|2019     |End of the Prologue                                                                             |19            |9.9   |
+|2019     |407 Proxy Authentication Required                                                               |17            |9.9   |
+|2019     |Midnight Sun                                                                                    |19            |9.8   |
+|2020     |The View from Halfway Down                                                                      |20            |9.9   |
+|2020     |Victory and Death                                                                               |10            |9.9   |
+|2020     |Yu Ishigami Closes His Eyes, Part 3/Miyuki Shirogane and Yu Ishigami/Kyoko Otomo Doesn't Realize|22            |9.8   |
+|2021     |Declaration of War                                                                              |18            |9.8   |
+|2021     |The War Hammer Titan                                                                            |17            |9.8   |
+|2021     |Assault                                                                                         |17            |9.8   |
+|2022     |Plan and Execution                                                                              |22            |9.9   |
+|2022     |Saul Gone                                                                                       |22            |9.8   |
+|2022     |Point and Shoot                                                                                 |23            |9.8   |
+|2023     |Connor's Wedding                                                                                |21            |9.8   |
+|2023     |Forks                                                                                           |22            |9.7   |
+|2023     |The King of Rebellion                                                                           |20            |9.7   |
+|2024     |The Sign                                                                                        |18            |9.8   |
+|2024     |I Am Here                                                                                       |17            |9.8   |
+|2024     |The Hashira Unite                                                                               |13            |9.7   |
+|2025     |I Thought You'd Never Shut Up                                                                   |19            |9.9   |
+|2025     |Kuma's Life                                                                                     |2             |9.8   |
+|2025     |I'll Believe in Anything                                                                        |19            |9.8   |
+|2026     |Don't Do Anything Rash                                                                          |21            |9.9   |
+|2026     |The Highest vs. the Lowest                                                                      |10            |9.9   |
+|2026     |Om Ka Hari                                                                                      |14            |9.8   |
++---------+------------------------------------------------------------------------------------------------+--------------+------+
 ```
 
 ```
@@ -327,30 +388,91 @@ Writers:
   |9. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the lowest IMDB rating? |
   +--------------------------------------------------------------------------------------------------------------------------------------+
 
-+---------+-----------------------------------+--------------+------+
-|startYear|originalTitle                      |NumCastandCrew|Rating|
-+---------+-----------------------------------+--------------+------+
-|2000     |Titanic - La leggenda continua     |16            |1.5   |
-|2000     |Battlefield Earth                  |21            |2.5   |
-|2000     |2001: A Space Travesty             |18            |3.5   |
-|2001     |Glitter                            |19            |2.5   |
-|2001     |Vercingétorix                      |19            |2.8   |
-|2001     |Ticker                             |23            |3.5   |
-|2002     |Ben & Arthur                       |13            |1.9   |
-|2002     |Home Alone 4: Taking Back the House|21            |2.6   |
-|2002     |Shark Attack 3: Megalodon          |21            |2.9   |
-|2003     |Superbabies: Baby Geniuses 2       |19            |1.5   |
-|2003     |From Justin to Kelly               |20            |1.9   |
-|2003     |House of the Dead                  |21            |2.2   |
-|2004     |Daniel der Zauberer                |13            |1.2   |
-|2004     |Zombie Nation                      |16            |1.5   |
-|2004     |The Hillz                          |16            |2.0   |
-|2005     |Son of the Mask                    |21            |2.3   |
-|2005     |Alone in the Dark                  |20            |2.4   |
-|2005     |Death Tunnel                       |15            |2.6   |
-|2006     |Dünyayi Kurtaran Adam'in Oglu      |19            |1.6   |
-|2006     |Keloglan Karaprens'e Karsi         |17            |1.6   |
-+---------+-----------------------------------+--------------+------+
++---------+-----------------------------------------+--------------+------+
+|startYear|originalTitle                            |NumCastandCrew|Rating|
++---------+-----------------------------------------+--------------+------+
+|2000     |Titanic - La leggenda continua           |16            |1.5   |
+|2000     |Battlefield Earth                        |21            |2.5   |
+|2000     |2001: A Space Travesty                   |18            |3.5   |
+|2001     |Glitter                                  |19            |2.5   |
+|2001     |Vercingétorix                            |19            |2.8   |
+|2001     |Ticker                                   |23            |3.5   |
+|2002     |Ben & Arthur                             |13            |1.9   |
+|2002     |Home Alone 4: Taking Back the House      |21            |2.6   |
+|2002     |Shark Attack 3: Megalodon                |21            |2.9   |
+|2003     |Superbabies: Baby Geniuses 2             |19            |1.5   |
+|2003     |From Justin to Kelly                     |20            |1.9   |
+|2003     |House of the Dead                        |21            |2.2   |
+|2004     |Daniel der Zauberer                      |13            |1.2   |
+|2004     |Zombie Nation                            |16            |1.5   |
+|2004     |The Hillz                                |16            |2.0   |
+|2005     |Son of the Mask                          |21            |2.3   |
+|2005     |Alone in the Dark                        |20            |2.4   |
+|2005     |Death Tunnel                             |15            |2.6   |
+|2006     |Keloglan Karaprens'e Karsi               |17            |1.6   |
+|2006     |Dünyayi Kurtaran Adam'in Oglu            |19            |1.6   |
+|2006     |National Lampoon's Pledge This           |27            |1.7   |
+|2007     |Ram Gopal Varma Ki Aag                   |21            |1.4   |
+|2007     |Emret Komutanim: Sah Mat                 |20            |1.5   |
+|2007     |Who's Your Caddy?                        |23            |2.3   |
+|2008     |Kis Vuk                                  |17            |1.2   |
+|2008     |Desh Drohi                               |18            |1.2   |
+|2008     |2012: Doomsday                           |17            |1.8   |
+|2009     |Álom.net                                 |17            |1.3   |
+|2009     |After Last Season                        |14            |1.6   |
+|2009     |Jonas Brothers: The 3D Concert Experience|18            |1.7   |
+|2010     |Birdemic: Shock and Terror               |16            |1.7   |
+|2010     |Titanic II                               |18            |1.7   |
+|2010     |Fred: The Movie                          |17            |2.2   |
+|2011     |Justin Bieber: Never Say Never           |20            |1.7   |
+|2011     |Battle of Los Angeles                    |15            |2.0   |
+|2011     |2012: Ice Age                            |19            |2.3   |
+|2012     |Foodfight!                               |25            |1.3   |
+|2012     |Jurassic Shark                           |15            |1.5   |
+|2012     |Breaking Wind                            |18            |2.3   |
+|2013     |Birdemic 2: The Resurrection             |14            |1.6   |
+|2013     |Justin Bieber's Believe                  |19            |1.6   |
+|2013     |Himmatwala                               |23            |1.8   |
+|2014     |Saving Christmas                         |14            |1.3   |
+|2014     |Humshakals                               |20            |1.8   |
+|2014     |Metástasis                               |11            |2.5   |
+|2015     |Kartoffelsalat - Nicht fragen!           |17            |1.3   |
+|2015     |Kod Adi K.O.Z.                           |15            |1.7   |
+|2015     |San Andreas Quake                        |17            |2.2   |
+|2016     |Smolensk                                 |17            |1.2   |
+|2016     |Ben 10                                   |11            |2.8   |
+|2016     |A Flying Jatt                            |23            |3.2   |
+|2017     |Reis                                     |13            |1.0   |
+|2017     |Cumali Ceber                             |18            |1.0   |
+|2017     |Oha Diyorum                              |15            |1.6   |
+|2018     |Cumali Ceber 2                           |19            |1.2   |
+|2018     |Race 3                                   |25            |1.9   |
+|2018     |Enes Batur Hayal mi Gerçek Mi?           |18            |2.0   |
+|2019     |Brendan Schaub: You'd Be Surprised       |5             |1.4   |
+|2019     |Enes Batur: Gerçek Kahraman              |20            |1.4   |
+|2019     |The Rat                                  |2             |1.4   |
+|2020     |321 Action                               |12            |1.0   |
+|2020     |Sadak 2                                  |23            |1.2   |
+|2020     |Baaghi 3                                 |24            |2.3   |
+|2021     |Iste Bu Benim Masalim                    |10            |1.2   |
+|2021     |15/07 Safak Vakti                        |17            |1.3   |
+|2021     |Elk*rtuk                                 |19            |1.5   |
+|2022     |The Gringo Papi                          |3             |1.1   |
+|2022     |The Pogmentary                           |10            |1.1   |
+|2022     |Aranybulla                               |10            |1.1   |
+|2023     |What Must Be Done                        |18            |1.1   |
+|2023     |The Last Pharaoh                         |18            |1.1   |
+|2023     |When in Rome                             |18            |1.2   |
+|2024     |Martin                                   |20            |2.1   |
+|2024     |Most vagy soha!                          |23            |2.3   |
+|2024     |Megamind vs the Doom Syndicate           |17            |2.4   |
+|2025     |Kadiköy Bogasi                           |10            |1.0   |
+|2025     |A Business Proposal                      |20            |2.0   |
+|2025     |Snow White                               |23            |2.2   |
+|2026     |Melania                                  |16            |1.6   |
+|2026     |Episode #1.8                             |18            |1.6   |
+|2026     |Episode #1.4                             |18            |1.7   |
++---------+-----------------------------------------+--------------+------+
 ```
 
 
