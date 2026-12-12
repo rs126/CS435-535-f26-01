@@ -15,6 +15,12 @@ This program performs analysis on the IMDB media database to answer nine differe
 > I had a fairly smooth time including my three questions (1–3). Caching a filtered version of title.basics containing only movies helped me keep my operations fast, and using where statements pre-emptively in joins helped reduce the number of rows that needed to be included. I wasn't able to use AWS Elastic MR due to time unfortunately, but we made it work on the cluster.
 > 
 > The testing set took extra work to design. Early on we used the top 10001 lines from the tsv files of the full dataset, but the IMDB dataset is so massive that most of our queries just broke because inner joins couldn't keep any rows. I attempted to use sed to generate a set with only every thousandth line of each tsv, but that also failed for the same reason. Eventually I decided to make my own dummy set that covered everything we needed, and that worked great.
+#
+>Rio:
+>
+>Overall, my experience with this project was difficult due to a mix of external and school related factors. The weeks leading up to the due date were all extremely busy with lots of tight deadlines for my other classes, lots of tasks that needed to be completed for senior design and our showcase this week. This combination of tasks on top of working part time significantly slowed progress on my tasks, more so than ever before. Fortunately my group mates were very diligent and on top of things so by the time I was able to dedicate more to the project they had already completed their parts,  a large chunk of our main python script and more.
+>
+>Many of my challenges that weren’t external mostly were about writing the queries themselves. When I first started I wasn’t entirely sure of the mechanics of linking data from the separate parquet files but It did end up working in a similar way to joining tables in SQL. I also had a lot of trouble thinking about how to write my second query, particularly how to extract only the top three values. Fortunately with help from AI explanations and my group mates I was able to figure it out. The other part that was challenging was to figure out how many people were in each cast and crew. The end result involved counting the individual distinct instances of nconst  (a unique identifier for people)  which took a very long time.  Furthermore it required taking data from three different data frames. But in spite of how difficult the project was I was happy with the end results and to have the opportunity to work with my teammates.
 
 ## Compiling and Using
 
