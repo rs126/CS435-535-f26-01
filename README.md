@@ -28,9 +28,6 @@ spark-submit --master yarn --deploy-mode cluster --num-executors 4 run_imdb.py
 
 This will use the directory for parquets specified with "INPUT_PATH", and it will run all of the questions on it. Outputs will be directed to the console.
 
-## Testing
-
-
 ## Optimization 
 
 The first optimization to our project was the use of parquet files. Parquet files are a much more efficient way to store information as they can also be easily compressed. For our project it took a roughly 10 gigabyte directory down to a 2.5 gigabyte directory. Reading parquet files is also much faster, however we converted the dataset into parquet files at the start so we are unable to time the difference in performance. The drawback of parquet files is that it takes time to read the original dataset and save them as parquets, a schema must also be defined as this information is built into the file. This cost only occurs once and gives a great benefit in saving space and time in the future. 
@@ -59,6 +56,197 @@ user    0m8.896s
 sys     0m0.871s
 ```
 In this situation its also difficult to tell if the optimization from caching was meaningful. The time difference from partitioning was only about 20 seconds which is significant enough to be noticed but impossible to tell exactly why given the fact we are running in the distributed system that is the CS Cluster. In this situation its also possible that we ran it at a time where not as many students or faculty were using it, so other system resources on the cluster were free to run our program. However, in real life you may never know when an optimization may be helpful so if things like caching are considered a best practice, its likely that it should be included anyways, given the proper system resources are available. 
+
+## Testing
+
+A small version of the IMDB dataset was created with a selection of hand picked and created rows. This is included in the `datasamples/` directory of this repository. The output of running `run_imdb.py` on this dataset is:
+```
+=========================
+Data Explorations
+=========================
+  +----------------------------------------------------+
+  |1. What were the 3 highest rated movies in Türkiye? |
+  +----------------------------------------------------+
+
++---------+------------------+-------------------------------------+---------+-------------+
+|tconst   |title             |originalTitle                        |startYear|averageRating|
++---------+------------------+-------------------------------------+---------+-------------+
+|tt300    |Fazla yönetmen var|Too many directors                   |2011     |8.2          |
+|tt0283877|Amerikan Sapığı 2 |American Psycho II: All American Girl|2002     |3.7          |
++---------+------------------+-------------------------------------+---------+-------------+
+```
+These are the only two films listed with Turkish localizations, so this passes.
+
+```
+  +-------------------------------------------------------------------------+
+  |2. Who was/were the writer(s) of the lowest rated episode of the highest |
+  |   rated TV show series?                                                 |
+  +-------------------------------------------------------------------------+
+
+Best show's worst episode:  Good Show Season 1 Episode 1
+Writers:
++------------+---------+
+|primaryName |birthYear|
++------------+---------+
+|Hugh Neutron|2001     |
+|John Gleep  |2000     |
++------------+---------+
+```
+*Good Show* boasts higher ratings than *Bad Show*, but Season 1 Episode 1 is *Good Show Bad episode*, which was directed by Hugh Neutron and John Gleep. These two shows are the only two shows in the testing set.
+
+```
+  +-----------------------------------------------------------------+
+  |3. Who were the directors for the movie with the most directors? |
+  +-----------------------------------------------------------------+
+
++-----------------+---------+
+|primaryName      |birthYear|
++-----------------+---------+
+|Hugh Neutron     |2001     |
+|John Gleep       |2000     |
+|Jacob Lash       |1943     |
+|Mila Kunis       |1983     |
+|Charles Officer  |1975     |
+|Bret Easton Ellis|1964     |
++-----------------+---------+
+```
+The movie *Too many directors* (Released as *Fazla yönetmen var* in Turkey and *Gaty köp direktorlar* in Turkmenistan) has a bunch of randomly picked names as directors. The results line up.
+
+```
+  +------------------------------------------------------------------------+
+  |4. What is the highest rated movie for each region? Display 10 of them. |
+  +------------------------------------------------------------------------+
+
++------+-----------------------------------------------+---------+---------+-------------+--------+
+|region|title                                          |tconst   |startYear|averageRating|numVotes|
++------+-----------------------------------------------+---------+---------+-------------+--------+
+|BR    |Psicopata Americano 2                          |tt0283877|2002     |3.7          |19978   |
+|CA    |American Psycho 2                              |tt0283877|2002     |3.7          |19978   |
+|CZ    |Americké psycho 2                              |tt0283877|2002     |3.7          |19978   |
+|DE    |American Psycho II: Der Horror geht weiter     |tt0283877|2002     |3.7          |19978   |
+|DK    |American Psycho 2                              |tt0283877|2002     |3.7          |19978   |
+|EE    |Ameerika psühhopaat 2                          |tt0283877|2002     |3.7          |19978   |
+|ES    |American psycho 2: El legado de Patrick Bateman|tt0283877|2002     |3.7          |19978   |
+|FI    |Amerikan psyko 2                               |tt0283877|2002     |3.7          |19978   |
+|FR    |American Psycho 2                              |tt0283877|2002     |3.7          |19978   |
+|GB    |American Psycho 2                              |tt0283877|2002     |3.7          |19978   |
++------+-----------------------------------------------+---------+---------+-------------+--------+
+only showing top 10 rows
+```
+*American Psycho 2* was directly ported from the original IMDB dataset, so it retains all of its localizations, so for all of these regions shown, it ended up being the only valid movie making it the highest rated for that reason. This is despite the movie being *really* bad and boasting a pitiful 3.7/10 rating.
+
+```
+  +--------------------------------------------------------------------------------------------------------------------------------------------------------+
+  |5. Which directors release the lowest rated titles on average, display the 5 lowest. Each director must have directed at least 5 titles to be included. |
+  +--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
++----------+-----------------+----------+
+|director  |averageRating    |titleCount|
++----------+-----------------+----------+
+|Jacob Lash|5.033333333333333|6         |
+|John Gleep|8.17             |10        |
++----------+-----------------+----------+
+```
+Jacob lash and John Gleep are the only two directors in the set who have directed at least 5 films. Lash's films are also rather lackluster, especially in comparison to Gleep's. This is reflected in the average ratings.
+
+```
+  +------------------------------------------------------------------------------------------------------------+
+  |6. Starting from the year 2000, what is the most popular title for each year and what is its name and type. |
+  +------------------------------------------------------------------------------------------------------------+
+
++----+-------------------------------------+---------+--------+-------------+
+|year|title                                |type     |numVotes|averageRating|
++----+-------------------------------------+---------+--------+-------------+
+|2002|American Psycho II: All American Girl|movie    |19978   |3.7          |
+|2011|Rake                                 |movie    |67000   |8.2          |
+|2012|Sanguine Retreat                     |movie    |34400   |8.3          |
+|2013|Love Bites                           |movie    |66660   |8.4          |
+|2014|Nox Nostra                           |movie    |74563   |9.2          |
+|2015|New Money                            |movie    |90923   |9.8          |
+|2016|Good Show Good Episode               |tvEpisode|50000   |9.9          |
+|2017|Bad Show Good Episode                |tvEpisode|50000   |9.0          |
+|2022|The Lash made another one            |movie    |500000  |2.2          |
+|2023|I didn't learn my lesson             |movie    |500000  |1.0          |
++----+-------------------------------------+---------+--------+-------------+
+```
+The only years with more than one release in the test set are 
+- 2011 with *Too many Directors* and *Rake*
+- 2014 with *Nox Nostra* and *Good Show*
+- 2015 with *New Money* and *Good Show Bad Episode*
+- 2016 with *Bad Show*, *Bad Show Bad Episode*, *Good Show Good Episode*
+- 2022 with *Lash Movie*, *Lash Movie 2*, *The Lash made another one*
+- 2023 with *Please come back I'm sorry* and *I didn't learn my lesson*
+
+Popularity here is measured by the number of votes, then average rating
+```
+  +-----------------------------------------------------------------------------------------+
+  |7. Since 1990 what were the longest movies of each year and what are their IMDB ratings? |
+  +-----------------------------------------------------------------------------------------+
+
++---------+-------------------------------------+----------+-------------+
+|startYear|originalTitle                        |MaxRuntime|averageRating|
++---------+-------------------------------------+----------+-------------+
+|2023     |I didn't learn my lesson             |1000000   |1.0          |
+|2022     |The Lash made another one            |20000     |2.2          |
+|2017     |Bad Show Good Episode                |19        |9.0          |
+|2016     |Bad Show Bad Episode                 |21        |1.0          |
+|2015     |Good Show Bad Episode                |21        |3.2          |
+|2014     |Good Show                            |20        |9.2          |
+|2011     |Too many directors                   |15        |8.2          |
+|2002     |American Psycho II: All American Girl|88        |3.7          |
++---------+-------------------------------------+----------+-------------+
+```
+All of Jacob Lash's movies are obscenely long, with the exception being his apology film. These dominate runtimes for each year. Results are sorted by year descending.
+
+```
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+  |8. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the highest IMDB rating? |
+  +---------------------------------------------------------------------------------------------------------------------------------------+
+
++---------+-------------------------------------+--------------+------+
+|startYear|originalTitle                        |numCastandCrew|Rating|
++---------+-------------------------------------+--------------+------+
+|2002     |American Psycho II: All American Girl|20            |3.7   |
+|2011     |Too many directors                   |6             |8.2   |
+|2014     |Good Show                            |1             |9.2   |
+|2015     |Good Show Bad Episode                |3             |3.2   |
+|2016     |Good Show Good Episode               |2             |9.9   |
+|2016     |Bad Show                             |1             |1.1   |
+|2016     |Bad Show Bad Episode                 |2             |1.0   |
+|2017     |Bad Show Good Episode                |2             |9.0   |
+|2022     |Lash Movie                           |2             |7.3   |
+|2022     |Lash Movie 2                         |1             |6.2   |
+|2022     |The Lash made another one            |1             |2.2   |
+|2023     |Please come back I'm sorry           |1             |5.3   |
+|2023     |I didn't learn my lesson             |1             |1.0   |
++---------+-------------------------------------+--------------+------+
+```
+By year ascending, the top 3 (if there are 3) movies are picked so only the films with the largest cast and crew are kept. Then within these clumps of 3 (or less), they are sorted by rating descending.
+
+```
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+  |9. For each year from 2000 to 2026 what 3 movies had the largest cast and crew and then of this set, what had the lowest IMDB rating? |
+  +--------------------------------------------------------------------------------------------------------------------------------------+
+
++---------+-------------------------------------+--------------+------+
+|startYear|originalTitle                        |NumCastandCrew|Rating|
++---------+-------------------------------------+--------------+------+
+|2002     |American Psycho II: All American Girl|20            |3.7   |
+|2011     |Too many directors                   |6             |8.2   |
+|2014     |Good Show                            |1             |9.2   |
+|2015     |Good Show Bad Episode                |3             |3.2   |
+|2016     |Bad Show Bad Episode                 |2             |1.0   |
+|2016     |Bad Show                             |1             |1.1   |
+|2016     |Good Show Good Episode               |2             |9.9   |
+|2017     |Bad Show Good Episode                |2             |9.0   |
+|2022     |The Lash made another one            |1             |2.2   |
+|2022     |Lash Movie 2                         |1             |6.2   |
+|2022     |Lash Movie                           |2             |7.3   |
+|2023     |I didn't learn my lesson             |1             |1.0   |
+|2023     |Please come back I'm sorry           |1             |5.3   |
++---------+-------------------------------------+--------------+------+
+```
+Similar to the previous, but now sorted with rating in ascending order. Note that 2016's ordering swapped, along with 2022 and 2023.
 
 ## Results
 ```
