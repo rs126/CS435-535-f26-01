@@ -10,7 +10,11 @@ This program performs analysis on the IMDB media database to answer nine differe
 
 ## Reflection
 
-
+> Mason:
+> 
+> I had a fairly smooth time including my three questions (1–3). Caching a filtered version of title.basics containing only movies helped me keep my operations fast, and using where statements pre-emptively in joins helped reduce the number of rows that needed to be included. I wasn't able to use AWS Elastic MR due to time unfortunately, but we made it work on the cluster.
+> 
+> The testing set took extra work to design. Early on we used the top 10001 lines from the tsv files of the full dataset, but the IMDB dataset is so massive that most of our queries just broke because inner joins couldn't keep any rows. I attempted to use sed to generate a set with only every thousandth line of each tsv, but that also failed for the same reason. Eventually I decided to make my own dummy set that covered everything we needed, and that worked great.
 
 ## Compiling and Using
 
