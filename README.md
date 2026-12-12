@@ -20,7 +20,7 @@ This program performs analysis on the IMDB media database to answer nine differe
 >
 >Overall, my experience with this project was difficult due to a mix of external and school related factors. The weeks leading up to the due date were all extremely busy with lots of tight deadlines for my other classes, lots of tasks that needed to be completed for senior design and our showcase this week. This combination of tasks on top of working part time significantly slowed progress on my tasks, more so than ever before. Fortunately my group mates were very diligent and on top of things so by the time I was able to dedicate more to the project they had already completed their parts,  a large chunk of our main python script and more.
 >
->Many of my challenges that weren’t external mostly were about writing the queries themselves. When I first started I wasn’t entirely sure of the mechanics of linking data from the separate parquet files but It did end up working in a similar way to joining tables in SQL. I also had a lot of trouble thinking about how to write my second query, particularly how to extract only the top three values. Fortunately with help from AI explanations and my group mates I was able to figure it out. The other part that was challenging was to figure out how many people were in each cast and crew. The end result involved counting the individual distinct instances of nconst  (a unique identifier for people)  which took a very long time.  Furthermore it required taking data from three different data frames. But in spite of how difficult the project was I was happy with the end results and to have the opportunity to work with my teammates.
+>Many of my challenges that weren’t external mostly were about writing the queries themselves. When I first started I wasn’t entirely sure of the mechanics of linking data from the separate parquet files but It did end up working in a similar way to joining tables in SQL. I also had a lot of trouble thinking about how to write my second query, particularly how to extract only the top three values. Fortunately with help from AI explanations and my group mates I was able to figure it out. The other part that was challenging was to figure out how many people were in each cast and crew. The end result involved counting the individual distinct instances of `nconst`  (a unique identifier for people)  which took a very long time.  Furthermore it required taking data from three different data frames. But in spite of how difficult the project was I was happy with the end results and to have the opportunity to work with my teammates.
 
 ## Compiling and Using
 
@@ -677,8 +677,5 @@ Writers:
 ## Sources used
 
 
+GeekCoders. “What Is Cache and Persist in PySpark And Spark-SQL Using Databricks? | Databricks Tutorial |.” Youtube, GeekCoders, https://www.youtube.com/watch?v=zNg4KmRkl2s. Accessed 11 Dec. 2026.
 
-----------
-This README template is using Markdown. Here is a quick cheat sheet on Markdown tags:
-[https://www.markdownguide.org/cheat-sheet/](https://www.markdownguide.org/cheat-sheet/).
-To preview your README.md output, you can view it on GitHub or in eclipse.
